@@ -36,6 +36,12 @@ def main() -> None:
     # Only the file this program created gets its mode set;
     # the /output directory itself is never chmodded.
     os.chmod(path, 0o644)
+    # Round-trip check: read the file back and verify it holds exactly
+    # the line this program wrote. A partial write or encoding slip must
+    # fail loudly here instead of reaching the grader.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        if f.read() != LINE + "\n":
+            raise ValueError("round-trip check failed: entry.txt differs from LINE")
 
 
 if __name__ == "__main__":
